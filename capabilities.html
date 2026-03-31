@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Capabilities | MARITIME TACTICAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "tertiary-container": "#061836","surface-bright": "#2c3951","on-primary-fixed": "#002019","on-secondary-fixed-variant": "#004493","tertiary-fixed-dim": "#b6c6ed","surface-container-high": "#1c2a41","outline-variant": "#44474d","primary-container": "#001e17","background": "#041329","error-container": "#93000a","on-primary-container": "#009379","on-background": "#d6e3ff","primary-fixed": "#5ffbd6","on-secondary": "#002e68","on-tertiary-fixed": "#091b39","surface-container": "#112036","on-primary": "#00382d","inverse-primary": "#006b58","on-secondary-container": "#00285b","on-error": "#690005","secondary-container": "#4a8eff","tertiary-fixed": "#d8e2ff","on-secondary-fixed": "#001a41","surface-container-low": "#0d1c32","surface-tint": "#38debb","on-tertiary-container": "#7282a5","secondary-fixed-dim": "#adc7ff","error": "#ffb4ab","surface-container-highest": "#27354c","inverse-surface": "#d6e3ff","on-error-container": "#ffdad6","secondary-fixed": "#d8e2ff","on-surface": "#d6e3ff","primary": "#38debb","surface": "#041329","inverse-on-surface": "#233148","on-surface-variant": "#c5c6cd","tertiary": "#b6c6ed","on-primary-fixed-variant": "#005142","surface-variant": "#27354c","secondary": "#adc7ff","surface-dim": "#041329","surface-container-lowest": "#010e24","on-tertiary": "#20304f","outline": "#8f9097","primary-fixed-dim": "#38debb","on-tertiary-fixed-variant": "#374767"
+                },
+                fontFamily: { "headline": ["Space Grotesk"], "body": ["Inter"], "label": ["Inter"] },
+                borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+            },
+        },
+    }
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-hud { background: rgba(44, 57, 81, 0.2); backdrop-filter: blur(12px); }
+    .corner-bracket { position: absolute; width: 8px; height: 8px; border-color: #5ffbd6; }
+    .bracket-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+    .bracket-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+    .bracket-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+    .bracket-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+    .cta-gradient { background: linear-gradient(135deg, #38debb 0%, #009379 100%); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="flex justify-between items-center px-8 h-16 w-full fixed top-0 z-50 bg-[#041329] border-none">
+    <div class="flex items-center gap-8">
+        <a href="index.html" class="text-xl font-bold tracking-tighter text-[#d6e3ff] font-headline">MARITIME TACTICAL</a>
+        <div class="hidden md:flex gap-6 font-['Space_Grotesk'] uppercase tracking-widest text-sm">
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="product.html">Product</a>
+            <a class="text-[#38debb] border-b-2 border-[#38debb] pb-1" href="capabilities.html">Capabilities</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="technical-specs.html">Technology</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="contact.html">Contact</a>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <div class="hidden lg:block">
+            <div class="relative flex items-center bg-surface-container-low px-3 py-1">
+                <span class="material-symbols-outlined text-on-tertiary-container text-sm">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-[10px] tracking-widest uppercase text-on-surface w-48" placeholder="COMMAND SEARCH" type="text"/>
+            </div>
+        </div>
+        <button class="bg-primary text-on-primary font-headline uppercase tracking-widest text-xs px-6 py-2 font-bold shadow-[0_0_15px_rgba(56,222,187,0.3)] transition-all hover:scale-105">
+            SYSTEM LOGIN
+        </button>
+    </div>
+</nav>
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] z-40 flex flex-col w-64 bg-[#0d1c32] font-['Inter'] tabular-nums text-xs hidden lg:flex">
+    <div class="p-6 border-b border-outline-variant/15">
+        <div class="text-lg font-black text-[#d6e3ff] mb-1 uppercase tracking-tighter">COMMAND SHELL</div>
+        <div class="text-[#7282a5] flex items-center gap-2">
+            <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+            VESSEL ID: ARC-082
+        </div>
+    </div>
+    <nav class="flex-grow py-4">
+        <a class="flex items-center gap-4 px-6 py-4 text-[#7282a5] hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="index.html">
+            <span class="material-symbols-outlined">directions_boat</span><span>Fleet Overview</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-4 text-[#38debb] bg-[#041329] border-l-4 border-[#38debb] transition-all scale-[0.98]" href="technical-specs.html">
+            <span class="material-symbols-outlined">sensors</span><span>Telemetry</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-4 text-[#7282a5] hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="seagull-specs.html">
+            <span class="material-symbols-outlined">settings_input_antenna</span><span>Signal Intelligence</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-4 text-[#7282a5] hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="capabilities.html">
+            <span class="material-symbols-outlined">target</span><span>Active Missions</span>
+        </a>
+    </nav>
+    <div class="p-4 bg-[#112036] mt-auto">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-lg">person</span>
+            </div>
+            <div>
+                <div class="font-bold text-on-surface">Tactical Operator</div>
+                <div class="text-[10px] text-on-tertiary-container uppercase">Level 4 Clearance</div>
+            </div>
+        </div>
+        <div class="flex border-t border-outline-variant/15 pt-4 gap-4">
+            <a class="text-[#7282a5] hover:text-[#38debb] flex items-center gap-1" href="#"><span class="material-symbols-outlined text-sm">settings</span> Settings</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] flex items-center gap-1" href="#"><span class="material-symbols-outlined text-sm">help</span> Support</a>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-16 min-h-screen bg-surface">
+    <!-- Hero Section -->
+    <section class="relative h-[614px] flex flex-col justify-end p-12 overflow-hidden">
+        <img class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity" alt="Stealth naval vessel in arctic waters" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhCKAOIq2xjznfx5kyI6IJpLm71L4aw5luoFAmwEMB3lcEsII2LepMGtAF-Ff0pYmf-2VlckJtVBgefrKYqGSNWt8e4JELxq7NR-oHozXolqoSZn0hD9tAVvgKt7xnrhxDAavc8p8Gsr44ifSGLRlSM8zBecM43x1cYEQS4nIZGGJZWLdkcfv3UcJZ51wLFPqdPXsMjvy-v8yPg8Tav6OMKnWzipJxVilX7c4WsVnBJ0K4g3QqPJPRD5Z-NyT8fz3P1ClndQoWVxuY"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+        <div class="relative z-10 max-w-4xl">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-primary-container text-primary text-[10px] font-bold px-2 py-1 tracking-[0.2em] uppercase">Status: Deployment Ready</span>
+                <span class="text-on-tertiary-container text-[10px] font-bold tracking-[0.2em] uppercase">Section 04: Operational Capabilities</span>
+            </div>
+            <h1 class="font-headline text-7xl font-bold text-on-surface leading-none mb-6 tracking-tighter">AEGIS HORIZON<br/><span class="text-primary">AUTONOMOUS SUPREMACY</span></h1>
+            <p class="text-on-tertiary-container text-xl max-w-2xl leading-relaxed font-light">
+                Redefining maritime security through high-fidelity sensor integration, real-time edge intelligence, and zero-latency mission execution.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Scenarios Grid -->
+    <section class="p-12">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="font-headline text-4xl font-bold uppercase tracking-tight text-on-surface">Mission Scenarios</h2>
+                <p class="text-on-tertiary-container text-sm mt-2">Specialized operational modules for high-threat environments.</p>
+            </div>
+            <div class="text-right tabular-nums">
+                <div class="text-xs text-on-tertiary-container uppercase tracking-widest">Global Ops Ready</div>
+                <div class="text-2xl font-black text-primary">03 / MODES</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-surface-container p-8 relative group transition-all hover:bg-surface-container-high">
+                <div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+                <div class="flex justify-between items-start mb-8">
+                    <span class="material-symbols-outlined text-secondary text-4xl">waves</span>
+                    <span class="text-[10px] text-on-tertiary-container font-mono">CODE: ORCA-IV</span>
+                </div>
+                <h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase">ASW: Sub-Surface Warfare</h3>
+                <p class="text-on-tertiary-container text-sm leading-relaxed mb-6">Integrated passive and active sonar arrays designed for long-range detection and tracking of quiet sub-surface threats with AI-driven acoustic classification.</p>
+                <ul class="space-y-2 text-xs font-mono text-on-surface-variant mb-8">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary"></span> 360° ACOUSTIC ENVELOP</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary"></span> NEURAL THREAT ID</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary"></span> STEALTH PROPULSION MODE</li>
+                </ul>
+                <button class="w-full py-3 border border-outline-variant/30 text-xs font-bold uppercase tracking-widest hover:border-primary hover:text-primary transition-all">Explore Parameters</button>
+            </div>
+            <div class="bg-surface-container p-8 relative group transition-all hover:bg-surface-container-high">
+                <div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+                <div class="flex justify-between items-start mb-8">
+                    <span class="material-symbols-outlined text-error text-4xl">terrain</span>
+                    <span class="text-[10px] text-on-tertiary-container font-mono">CODE: SWEEP-IX</span>
+                </div>
+                <h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase">MCM: Counter-Measures</h3>
+                <p class="text-on-tertiary-container text-sm leading-relaxed mb-6">High-resolution synthetic aperture sonar (SAS) combined with multi-vessel coordination to identify and neutralize underwater ordinance without risking human lives.</p>
+                <ul class="space-y-2 text-xs font-mono text-on-surface-variant mb-8">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-error"></span> CM-LEVEL MAPPING</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-error"></span> SWARM COORDINATION</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-error"></span> NEUTRALIZATION READY</li>
+                </ul>
+                <button class="w-full py-3 border border-outline-variant/30 text-xs font-bold uppercase tracking-widest hover:border-primary hover:text-primary transition-all">Explore Parameters</button>
+            </div>
+            <div class="bg-surface-container p-8 relative group transition-all hover:bg-surface-container-high">
+                <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+                <div class="flex justify-between items-start mb-8">
+                    <span class="material-symbols-outlined text-primary text-4xl">architecture</span>
+                    <span class="text-[10px] text-on-tertiary-container font-mono">CODE: ATLAS-VII</span>
+                </div>
+                <h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase">SURVEY: Hydrographic</h3>
+                <p class="text-on-tertiary-container text-sm leading-relaxed mb-6">Autonomous depth sounding and seafloor characterization for strategic corridor mapping and deep-sea infrastructure monitoring.</p>
+                <ul class="space-y-2 text-xs font-mono text-on-surface-variant mb-8">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span> REAL-TIME BATHYMETRY</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span> 8K VIDEO TELEMETRY</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span> GEOSPATIAL UPLOAD</li>
+                </ul>
+                <button class="w-full py-3 border border-outline-variant/30 text-xs font-bold uppercase tracking-widest hover:border-primary hover:text-primary transition-all">Explore Parameters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sensor Integration & HUD Section -->
+    <section class="p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="relative group">
+            <div class="absolute -inset-4 bg-primary/5 blur-3xl rounded-full"></div>
+            <div class="glass-hud p-12 relative border border-outline-variant/10">
+                <div class="corner-bracket bracket-tl"></div>
+                <div class="corner-bracket bracket-tr"></div>
+                <div class="corner-bracket bracket-bl"></div>
+                <div class="corner-bracket bracket-br"></div>
+                <img class="w-full h-80 object-cover mb-8 opacity-80 mix-blend-screen" alt="Sonar data visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOHOee8kTWDiGvJXehTZ1-2WOV2W7r2gsdj_c3arenqbbG9Zt1RFga6_5kZF81ZsnhCKblRee986o8STpz2HyVXOHdiaoLpYvWzeXGWeprO2Eg1h8wPPOOVu_2jWQed_CQZReDB3e2iL0VeRG8lo6F24XuNwlBU4HQSrDhoeOuK3A56VNJyTdMe5S6whSrvHms05ltHb3jNuFIOOJy5atyEjFe8OatRikh1ooV51wgZt7M14BYOZJQzoTMtMBWItWIfznd5tjEKHub"/>
+                <div class="grid grid-cols-2 gap-6 tabular-nums">
+                    <div>
+                        <div class="text-[10px] text-on-tertiary-container uppercase mb-1">Optical Feed</div>
+                        <div class="text-xl font-bold text-on-surface">4K IR HDR <span class="text-primary text-xs font-normal">ONLINE</span></div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-on-tertiary-container uppercase mb-1">Processing</div>
+                        <div class="text-xl font-bold text-on-surface">1.2 TFLOPS <span class="text-primary text-xs font-normal">STABLE</span></div>
+                    </div>
+                    <div class="col-span-2 pt-4 border-t border-outline-variant/20">
+                        <div class="text-[10px] text-on-tertiary-container uppercase mb-2">Active Sensor Array</div>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface">LIDAR-7</span>
+                            <span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface">RADAR-Q</span>
+                            <span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface">SONAR-P</span>
+                            <span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface">SIGINT-4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="space-y-8">
+            <h2 class="font-headline text-5xl font-bold uppercase text-on-surface leading-tight">Total Sensory<br/>Dominance</h2>
+            <p class="text-on-tertiary-container text-lg leading-relaxed">Our proprietary Sensor Fusion Core (SFC) aggregates data from over 200 individual nodes, creating a Unified Tactical Picture (UTP) that exceeds human perception limits.</p>
+            <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-primary-container flex items-center justify-center text-primary"><span class="material-symbols-outlined">visibility</span></div>
+                    <div>
+                        <h4 class="font-bold text-on-surface uppercase text-sm mb-1">Low-Visibility Mastery</h4>
+                        <p class="text-xs text-on-tertiary-container">Thermal and infrared sensors coupled with machine learning to identify targets in fog, storm, or pitch-black conditions.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-primary-container flex items-center justify-center text-primary"><span class="material-symbols-outlined">hub</span></div>
+                    <div>
+                        <h4 class="font-bold text-on-surface uppercase text-sm mb-1">Mesh Connectivity</h4>
+                        <p class="text-xs text-on-tertiary-container">Redundant satellite and line-of-sight communication links ensure continuous data flow even in denied environments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparative Metrics Section -->
+    <section class="p-12 bg-surface-container-low">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-headline text-4xl font-bold uppercase text-on-surface">Efficiency Comparison</h2>
+                <p class="text-on-tertiary-container mt-2">The operational advantage of autonomous tactical platforms.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="p-8 border border-outline-variant/10 opacity-60 grayscale hover:grayscale-0 transition-all">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="font-headline text-xl font-bold text-on-surface uppercase">Manned Corvette</h3>
+                        <span class="text-[10px] uppercase font-bold text-on-tertiary-container">Legacy Baseline</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div><div class="flex justify-between text-xs mb-2"><span>Endurance</span><span>21 Days</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-outline w-1/4"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-2"><span>Operating Cost</span><span>$45k / Day</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-error w-3/4"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-2"><span>Personnel Risk</span><span>High (Crew of 45)</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-error w-full"></div></div></div>
+                    </div>
+                </div>
+                <div class="p-8 bg-surface-container border-t-4 border-primary">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="font-headline text-xl font-bold text-primary uppercase">AEGIS HORIZON USV</h3>
+                        <span class="text-[10px] uppercase font-bold text-primary animate-pulse">Optimal Performance</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div><div class="flex justify-between text-xs mb-2"><span>Endurance</span><span>90+ Days</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-primary w-full"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-2"><span>Operating Cost</span><span>$2.8k / Day</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-primary w-[15%]"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-2"><span>Personnel Risk</span><span>Zero (Remote Ops)</span></div><div class="h-1 bg-surface-container-highest w-full"><div class="h-full bg-primary w-[2%]"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-24 px-12 flex flex-col items-center text-center">
+        <h2 class="font-headline text-6xl font-black uppercase text-on-surface mb-8 tracking-tighter">Command the Horizon</h2>
+        <p class="text-on-tertiary-container max-w-xl text-lg mb-12">Deploy the future of maritime security today. Secure encryption, autonomous execution, and superior tactical intelligence.</p>
+        <div class="flex gap-6">
+            <a href="contact.html" class="cta-gradient text-on-primary px-10 py-4 font-headline font-bold uppercase tracking-widest text-sm shadow-[0_0_20px_rgba(56,222,187,0.4)]">Request Strategic Brief</a>
+            <a href="seagull-specs.html" class="border border-outline text-on-surface px-10 py-4 font-headline font-bold uppercase tracking-widest text-sm hover:bg-surface-container transition-colors">Vessel Specs</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#010e24] w-full py-6 px-12 flex flex-col md:flex-row justify-between items-center font-['Inter'] text-[10px] tracking-tight uppercase border-none">
+        <div class="text-[#7282a5] font-bold text-sm mb-4 md:mb-0">MARITIME TACTICAL INTELLIGENCE</div>
+        <div class="flex gap-8 mb-4 md:mb-0">
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-opacity" href="#">Privacy Protocol</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-opacity" href="#">Terms of Engagement</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-opacity" href="contact.html">Secure Contact</a>
+            <a class="text-[#7282a5] hover:text-[#38debb] transition-opacity" href="#">Support</a>
+        </div>
+        <div class="text-[#7282a5]">&copy; 2024 MARITIME TACTICAL INTELLIGENCE. SECURE CHANNEL ENCRYPTED.</div>
+    </footer>
+</main>
+
+<!-- Floating HUD Elements -->
+<div class="fixed top-24 right-8 z-30 pointer-events-none space-y-4 hidden xl:block">
+    <div class="glass-hud p-4 border-l-2 border-primary text-[10px] tabular-nums font-mono">
+        <div class="text-primary-fixed mb-1 uppercase opacity-50">LATITUDE / LONGITUDE</div>
+        <div class="text-on-surface">59.3293° N / 18.0686° E</div>
+    </div>
+    <div class="glass-hud p-4 border-l-2 border-secondary text-[10px] tabular-nums font-mono">
+        <div class="text-secondary mb-1 uppercase opacity-50">HEADING / VELOCITY</div>
+        <div class="text-on-surface">142° SE / 24.5 KTS</div>
+    </div>
+</div>
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MARITIME TACTICAL | Technical Specifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .glass-panel {
+        background: rgba(44, 57, 81, 0.2);
+        backdrop-filter: blur(12px);
+    }
+    .corner-bracket-tl { border-top: 2px solid #5ffbd6; border-left: 2px solid #5ffbd6; width: 12px; height: 12px; position: absolute; top: 0; left: 0; }
+    .corner-bracket-tr { border-top: 2px solid #5ffbd6; border-right: 2px solid #5ffbd6; width: 12px; height: 12px; position: absolute; top: 0; right: 0; }
+    .corner-bracket-bl { border-bottom: 2px solid #5ffbd6; border-left: 2px solid #5ffbd6; width: 12px; height: 12px; position: absolute; bottom: 0; left: 0; }
+    .corner-bracket-br { border-bottom: 2px solid #5ffbd6; border-right: 2px solid #5ffbd6; width: 12px; height: 12px; position: absolute; bottom: 0; right: 0; }
+    .glow-primary { box-shadow: 0 0 15px rgba(56, 222, 187, 0.2); }
+</style>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "tertiary-container": "#061836",
+                    "surface-bright": "#2c3951",
+                    "on-primary-fixed": "#002019",
+                    "on-secondary-fixed-variant": "#004493",
+                    "tertiary-fixed-dim": "#b6c6ed",
+                    "surface-container-high": "#1c2a41",
+                    "outline-variant": "#44474d",
+                    "primary-container": "#001e17",
+                    "background": "#041329",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#009379",
+                    "on-background": "#d6e3ff",
+                    "primary-fixed": "#5ffbd6",
+                    "on-secondary": "#002e68",
+                    "on-tertiary-fixed": "#091b39",
+                    "surface-container": "#112036",
+                    "on-primary": "#00382d",
+                    "inverse-primary": "#006b58",
+                    "on-secondary-container": "#00285b",
+                    "on-error": "#690005",
+                    "secondary-container": "#4a8eff",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-secondary-fixed": "#001a41",
+                    "surface-container-low": "#0d1c32",
+                    "surface-tint": "#38debb",
+                    "on-tertiary-container": "#7282a5",
+                    "secondary-fixed-dim": "#adc7ff",
+                    "error": "#ffb4ab",
+                    "surface-container-highest": "#27354c",
+                    "inverse-surface": "#d6e3ff",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-surface": "#d6e3ff",
+                    "primary": "#38debb",
+                    "surface": "#041329",
+                    "inverse-on-surface": "#233148",
+                    "on-surface-variant": "#c5c6cd",
+                    "tertiary": "#b6c6ed",
+                    "on-primary-fixed-variant": "#005142",
+                    "surface-variant": "#27354c",
+                    "secondary": "#adc7ff",
+                    "surface-dim": "#041329",
+                    "surface-container-lowest": "#010e24",
+                    "on-tertiary": "#20304f",
+                    "outline": "#8f9097",
+                    "primary-fixed-dim": "#38debb",
+                    "on-tertiary-fixed-variant": "#374767"
+                },
+                fontFamily: {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+                },
+                borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+            },
+        },
+    }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center px-8 h-16 w-full fixed top-0 z-50 bg-[#041329]">
+    <div class="flex items-center gap-8">
+        <a href="index.html" class="text-xl font-bold tracking-tighter text-[#d6e3ff] font-headline">MARITIME TACTICAL</a>
+        <div class="hidden md:flex gap-6 items-center">
+            <a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="product.html">Product</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#38debb] border-b-2 border-[#38debb] pb-1" href="capabilities.html">Capabilities</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="technical-specs.html">Technology</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#7282a5] hover:text-[#38debb] transition-colors duration-300" href="contact.html">Contact</a>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <div class="hidden lg:block bg-surface-container-low px-4 py-1 text-[#7282a5] border-b border-outline/30 text-xs">
+            SEARCH_DATABASE_SECURE...
+        </div>
+        <button class="bg-primary text-on-primary font-headline font-bold uppercase tracking-widest text-xs px-6 py-2 hover:shadow-[0_0_15px_rgba(56,222,187,0.3)] transition-all">
+            SYSTEM LOGIN
+        </button>
+    </div>
+</nav>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] z-40 flex flex-col bg-[#0d1c32] w-64 border-r border-outline-variant/10 hidden lg:flex">
+    <div class="p-6 border-b border-outline-variant/10">
+        <h2 class="text-lg font-black text-[#d6e3ff] font-headline">COMMAND SHELL</h2>
+        <p class="text-[10px] text-[#7282a5] font-label tabular-nums">Vessel ID: ARC-082</p>
+    </div>
+    <div class="flex-1 py-4">
+        <nav class="space-y-1">
+            <a class="flex items-center gap-3 px-6 py-3 text-[#7282a5] font-['Inter'] tabular-nums text-xs hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="index.html">
+                <span class="material-symbols-outlined text-sm">directions_boat</span>
+                Fleet Overview
+            </a>
+            <a class="flex items-center gap-3 px-6 py-3 text-[#38debb] bg-[#041329] border-l-4 border-[#38debb] font-['Inter'] tabular-nums text-xs transition-all scale-[0.98]" href="technical-specs.html">
+                <span class="material-symbols-outlined text-sm">sensors</span>
+                Telemetry
+            </a>
+            <a class="flex items-center gap-3 px-6 py-3 text-[#7282a5] font-['Inter'] tabular-nums text-xs hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="seagull-specs.html">
+                <span class="material-symbols-outlined text-sm">settings_input_antenna</span>
+                Signal Intelligence
+            </a>
+            <a class="flex items-center gap-3 px-6 py-3 text-[#7282a5] font-['Inter'] tabular-nums text-xs hover:bg-[#27354c] hover:text-[#d6e3ff] transition-all" href="capabilities.html">
+                <span class="material-symbols-outlined text-sm">target</span>
+                Active Missions
+            </a>
+        </nav>
+    </div>
+    <div class="p-4 border-t border-outline-variant/10">
+        <div class="flex items-center gap-3 mb-4 px-2">
+            <div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-sm">person</span>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-on-surface">Tactical Operator</p>
+                <p class="text-[8px] text-on-tertiary-container uppercase">Level 4 Clearance</p>
+            </div>
+        </div>
+        <nav class="space-y-1">
+            <a class="flex items-center gap-3 px-2 py-2 text-[#7282a5] font-['Inter'] text-xs hover:text-[#38debb]" href="#">
+                <span class="material-symbols-outlined text-sm">settings</span>
+                Settings
+            </a>
+            <a class="flex items-center gap-3 px-2 py-2 text-[#7282a5] font-['Inter'] text-xs hover:text-[#38debb]" href="#">
+                <span class="material-symbols-outlined text-sm">help</span>
+                Support
+            </a>
+        </nav>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="lg:ml-64 pt-16 min-h-screen bg-surface">
+    <div class="max-w-[1400px] mx-auto p-12 space-y-12">
+        <!-- Hero Schematic Section -->
+        <header class="flex flex-col md:flex-row justify-between items-end gap-8">
+            <div class="max-w-2xl space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-4 bg-primary"></span>
+                    <span class="font-headline font-bold text-primary tracking-widest text-sm uppercase">Technical Specification // Aegis Horizon</span>
+                </div>
+                <h1 class="text-6xl font-headline font-extrabold text-on-surface tracking-tighter leading-none">ARC-082 <span class="text-primary/50">"SPECTER"</span></h1>
+                <p class="text-on-tertiary-container text-lg font-light leading-relaxed">High-fidelity schematic breakdown of the ARC series autonomous subsurface interceptor. Optimized for deep-sea endurance and signature-free kinetic deployment.</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="p-4 bg-surface-container-low border-l-2 border-secondary-fixed text-right">
+                    <div class="text-[10px] uppercase text-on-tertiary-container font-label">Hull Integrity</div>
+                    <div class="text-2xl font-headline font-bold text-on-surface tabular-nums">100.0%</div>
+                </div>
+                <div class="p-4 bg-surface-container-low border-l-2 border-primary text-right">
+                    <div class="text-[10px] uppercase text-on-tertiary-container font-label">Reactor Output</div>
+                    <div class="text-2xl font-headline font-bold text-on-surface tabular-nums">4.2 GW</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Technical Grid -->
+        <section class="grid grid-cols-12 gap-6">
+            <!-- Schematic Visualization -->
+            <div class="col-span-12 lg:col-span-8 bg-surface-container-low relative overflow-hidden h-[600px] group">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <img alt="Technical Schematic" class="w-full h-full object-cover opacity-40 mix-blend-luminosity grayscale group-hover:scale-105 transition-transform duration-[2000ms]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzsZcWcSyzm_q-Q63pyGBB5mDedAuPJOxgW6VHH0uBPp0N8BlilwfdIgGtNrQmx3dZnf_pvPyyLs8prE-oM8odqN6EoCSU6wzeqQPMoW4tA8E6k6r1W-S74HX5CKs-BlsSOtNlBvzzTEDYf2pl_zUcxfiBk6A-S8uxiejjvYOxZptP4U3HwLZOgxLU-cDbtivNrbjvl5mDQqBKajaD_5jG6edaJthcZlViFuXr10Nr7dZNaYhrupagKSi-ixYqFhqsI06Lqj3vAOiS"/>
+                <!-- HUD Overlays -->
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none">
+                    <div class="flex justify-between">
+                        <div class="p-4 glass-panel border border-primary/10 relative">
+                            <div class="corner-bracket-tl"></div>
+                            <div class="corner-bracket-tr"></div>
+                            <div class="text-[10px] font-bold text-primary mb-2 uppercase">Core Architecture</div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between gap-8 text-[11px]">
+                                    <span class="text-on-tertiary-container uppercase">Beam</span>
+                                    <span class="text-on-surface tabular-nums">4.2m</span>
+                                </div>
+                                <div class="flex justify-between gap-8 text-[11px]">
+                                    <span class="text-on-tertiary-container uppercase">LOA</span>
+                                    <span class="text-on-surface tabular-nums">22.8m</span>
+                                </div>
+                                <div class="flex justify-between gap-8 text-[11px]">
+                                    <span class="text-on-tertiary-container uppercase">Displacement</span>
+                                    <span class="text-on-surface tabular-nums">42.5t</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <div class="bg-primary/20 text-primary px-3 py-1 text-[10px] font-bold tracking-tighter uppercase">Signal Locked</div>
+                            <div class="text-on-tertiary-container font-label text-[10px] tabular-nums">LAT 34.0522° N // LON 118.2437° W</div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="absolute top-1/2 left-1/3 flex items-center gap-2 group/hotspot pointer-events-auto cursor-help">
+                            <div class="w-4 h-4 rounded-full border border-primary animate-pulse flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                            </div>
+                            <div class="opacity-0 group-hover/hotspot:opacity-100 transition-opacity bg-surface-container-highest px-3 py-2 border-l-2 border-primary">
+                                <div class="text-[9px] text-primary font-bold uppercase">Ion-Pulse Core</div>
+                                <div class="text-[10px] text-on-surface whitespace-nowrap">Primary propulsion manifold</div>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-highest/60 backdrop-blur-md p-6 max-w-sm">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="material-symbols-outlined text-primary">analytics</span>
+                                <h3 class="font-headline font-bold text-sm uppercase tracking-wider">Acoustic Signature Analysis</h3>
+                            </div>
+                            <div class="flex items-end gap-1 h-12 mb-4">
+                                <div class="bg-primary/40 w-full h-[60%]"></div>
+                                <div class="bg-primary/60 w-full h-[80%]"></div>
+                                <div class="bg-primary w-full h-[40%]"></div>
+                                <div class="bg-primary/30 w-full h-[90%]"></div>
+                                <div class="bg-primary/80 w-full h-[20%]"></div>
+                                <div class="bg-primary/50 w-full h-[70%]"></div>
+                                <div class="bg-primary w-full h-[55%]"></div>
+                            </div>
+                            <p class="text-[10px] text-on-tertiary-container leading-relaxed">Stealth profile maintained at <span class="text-on-surface">14.2 dB</span>. Sub-threshold detection threshold active.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Sidebar Data -->
+            <div class="col-span-12 lg:col-span-4 space-y-6">
+                <!-- Power & Propulsion Card -->
+                <div class="bg-surface-container p-8 relative">
+                    <div class="absolute top-0 right-0 w-16 h-1 bg-primary"></div>
+                    <h3 class="font-headline font-bold text-on-surface text-lg mb-6 flex items-center gap-2 uppercase">
+                        <span class="material-symbols-outlined text-primary">bolt</span>
+                        Power Grid
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] uppercase font-bold tracking-widest text-on-tertiary-container">
+                                <span>Graphene Matrix Battery</span>
+                                <span>84%</span>
+                            </div>
+                            <div class="h-1 bg-surface-container-highest w-full overflow-hidden">
+                                <div class="h-full bg-primary w-[84%]"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] tabular-nums text-on-tertiary-container">
+                                <span>Current Drain: 1.2 kW/h</span>
+                                <span>Estimated Ops: 142h</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-surface-container-low p-4">
+                                <span class="block text-[10px] text-on-tertiary-container mb-1 uppercase">Thermal Dissipation</span>
+                                <span class="text-lg font-headline font-bold text-on-surface tabular-nums">22.4&deg;C</span>
+                            </div>
+                            <div class="bg-surface-container-low p-4">
+                                <span class="block text-[10px] text-on-tertiary-container mb-1 uppercase">Core Stability</span>
+                                <span class="text-lg font-headline font-bold text-secondary-fixed tabular-nums">99.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Autonomous Core Card -->
+                <div class="bg-surface-container p-8 relative">
+                    <div class="absolute top-0 right-0 w-16 h-1 bg-secondary-fixed"></div>
+                    <h3 class="font-headline font-bold text-on-surface text-lg mb-6 flex items-center gap-2 uppercase">
+                        <span class="material-symbols-outlined text-secondary-fixed">memory</span>
+                        Autonomous Logic
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-3 bg-surface-container-low border-l-2 border-secondary-fixed/50">
+                            <span class="material-symbols-outlined text-secondary-fixed">psychology</span>
+                            <div>
+                                <div class="text-[10px] font-bold text-on-surface uppercase mb-1">Neural Pathfinding</div>
+                                <p class="text-[11px] text-on-tertiary-container">V4.2 Quantum-Ready mapping kernel active with predictive obstacle avoidance.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-3 bg-surface-container-low border-l-2 border-secondary-fixed/50">
+                            <span class="material-symbols-outlined text-secondary-fixed">shield</span>
+                            <div>
+                                <div class="text-[10px] font-bold text-on-surface uppercase mb-1">Defense Protocol</div>
+                                <p class="text-[11px] text-on-tertiary-container">Heuristic threat assessment. Countermeasure readiness at 100%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Data Tables -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-outline-variant/20 pb-4">
+                <h2 class="font-headline font-bold text-2xl uppercase tracking-tighter text-on-surface">Sub-System Registry</h2>
+                <div class="flex gap-4">
+                    <button class="text-[10px] font-bold tracking-widest uppercase border border-outline-variant/30 px-4 py-2 hover:bg-surface-container-highest transition-colors">Export .LOG</button>
+                    <button class="text-[10px] font-bold tracking-widest uppercase bg-primary text-on-primary px-4 py-2">Diagnostics Run</button>
+                </div>
+            </div>
+            <div class="overflow-hidden bg-surface-container-low">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container text-[10px] font-bold uppercase tracking-widest text-on-tertiary-container border-b border-outline-variant/10">
+                            <th class="px-6 py-4">Component_ID</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Uptime</th>
+                            <th class="px-6 py-4">Data_Load</th>
+                            <th class="px-6 py-4">Manufacturer</th>
+                            <th class="px-6 py-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs font-label tabular-nums">
+                        <tr class="border-b border-outline-variant/5 hover:bg-surface-container-high transition-colors">
+                            <td class="px-6 py-4 text-on-surface font-bold">NAV-SYS-V4</td>
+                            <td class="px-6 py-4"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span><span class="uppercase text-[10px]">Nominal</span></div></td>
+                            <td class="px-6 py-4 text-on-tertiary-container">1428:12:04</td>
+                            <td class="px-6 py-4 text-on-tertiary-container">4.2 GB/s</td>
+                            <td class="px-6 py-4 text-on-tertiary-container uppercase tracking-tighter">Aegis Dynamics</td>
+                            <td class="px-6 py-4 text-right"><span class="material-symbols-outlined text-primary cursor-pointer">tune</span></td>
+                        </tr>
+                        <tr class="border-b border-outline-variant/5 hover:bg-surface-container-high transition-colors">
+                            <td class="px-6 py-4 text-on-surface font-bold">PROP-IND-02</td>
+                            <td class="px-6 py-4"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span><span class="uppercase text-[10px]">Nominal</span></div></td>
+                            <td class="px-6 py-4 text-on-tertiary-container">0842:55:12</td>
+                            <td class="px-6 py-4 text-on-tertiary-container">1.8 GB/s</td>
+                            <td class="px-6 py-4 text-on-tertiary-container uppercase tracking-tighter">IonDrive Labs</td>
+                            <td class="px-6 py-4 text-right"><span class="material-symbols-outlined text-primary cursor-pointer">tune</span></td>
+                        </tr>
+                        <tr class="border-b border-outline-variant/5 hover:bg-surface-container-high transition-colors">
+                            <td class="px-6 py-4 text-on-surface font-bold">COMMS-ARRAY-X</td>
+                            <td class="px-6 py-4"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary-fixed"></span><span class="uppercase text-[10px] text-secondary-fixed">Calibrating</span></div></td>
+                            <td class="px-6 py-4 text-on-tertiary-container">0012:04:33</td>
+                            <td class="px-6 py-4 text-on-tertiary-container">0.2 GB/s</td>
+                            <td class="px-6 py-4 text-on-tertiary-container uppercase tracking-tighter">Signal-M Systems</td>
+                            <td class="px-6 py-4 text-right"><span class="material-symbols-outlined text-primary cursor-pointer">tune</span></td>
+                        </tr>
+                        <tr class="border-b border-outline-variant/5 hover:bg-surface-container-high transition-colors">
+                            <td class="px-6 py-4 text-on-surface font-bold">SENS-ARRAY-09</td>
+                            <td class="px-6 py-4"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary"></span><span class="uppercase text-[10px]">Nominal</span></div></td>
+                            <td class="px-6 py-4 text-on-tertiary-container">3290:44:19</td>
+                            <td class="px-6 py-4 text-on-tertiary-container">12.5 GB/s</td>
+                            <td class="px-6 py-4 text-on-tertiary-container uppercase tracking-tighter">DeepScan Res.</td>
+                            <td class="px-6 py-4 text-right"><span class="material-symbols-outlined text-primary cursor-pointer">tune</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Asymmetric Component Highlights -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-surface-container-low p-8 flex flex-col md:flex-row gap-8 items-center border border-primary/5">
+                <div class="w-full md:w-1/2 aspect-video overflow-hidden">
+                    <img alt="Component Close-up" class="w-full h-full object-cover grayscale brightness-50 contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwznjQD6Sh8kIBBYM22u8tEj060YVFDD8TA5Pnlsz3eSNoAEY8HYGMD4AtwEmnxKV5fmCJONbkX73TUIEY1whnM_OJXsS1tbd_6cnrUz2qxj8ybOXqogzVFxWd8AaHppyOd9p0tJUTtoqSRHsiYj-y5btiYIS5x6conK71_NU7SNp7_kqPdV196hVvwJgTOHB9y8M0KZ_4CoiQIrlBxIwy6Nc2ayj-2_7Ye4sfzXov7sEpA7J8s8ss9F2VUKYUCMOmx96XK7wH2jNJ"/>
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <span class="text-[10px] font-bold text-primary tracking-[0.2em] uppercase">Architecture Focus</span>
+                    <h3 class="font-headline font-bold text-2xl text-on-surface">Reinforced Titanium Lattice</h3>
+                    <p class="text-on-tertiary-container text-sm leading-relaxed">The internal frame utilizes a zero-expansion titanium-zirconium alloy lattice, allowing the vessel to withstand depths exceeding 6,000 meters without structural fatigue or signature drift.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-3 text-xs text-on-surface">
+                            <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            Zero-Tolerance Thermal Expansion
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-on-surface">
+                            <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            High-Pressure Integrity Sealed
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-surface-container p-8 flex flex-col justify-between border border-secondary-fixed/10">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-secondary-fixed/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-secondary-fixed">hub</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-lg text-on-surface uppercase">Swarm Mesh Node</h3>
+                    <p class="text-on-tertiary-container text-xs leading-relaxed">Integrated mesh networking allows ARC-082 to act as a command node for up to 32 tactical drones within a 200km radius.</p>
+                </div>
+                <div class="pt-6">
+                    <div class="text-[32px] font-headline font-black text-secondary-fixed tabular-nums">32<span class="text-xs font-normal text-on-tertiary-container ml-2">NODES_SYNCED</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-6 px-12 flex flex-col md:flex-row justify-between items-center bg-[#010e24] z-50 relative lg:ml-64 lg:w-[calc(100%-16rem)] border-t border-outline-variant/10">
+    <div class="flex flex-col md:flex-row gap-8 items-center">
+        <span class="text-sm font-bold text-[#7282a5] font-headline uppercase">MARITIME TACTICAL INTELLIGENCE</span>
+        <span class="text-[#7282a5] font-['Inter'] text-[10px] tracking-tight uppercase">&copy; 2024 SECURE CHANNEL ENCRYPTED.</span>
+    </div>
+    <div class="flex gap-6 mt-4 md:mt-0">
+        <a class="text-[#7282a5] font-['Inter'] text-[10px] tracking-tight uppercase hover:text-[#38debb] transition-opacity" href="#">Privacy Protocol</a>
+        <a class="text-[#7282a5] font-['Inter'] text-[10px] tracking-tight uppercase hover:text-[#38debb] transition-opacity" href="#">Terms of Engagement</a>
+        <a class="text-[#7282a5] font-['Inter'] text-[10px] tracking-tight uppercase hover:text-[#38debb] transition-opacity" href="contact.html">Secure Contact</a>
+        <a class="text-[#7282a5] font-['Inter'] text-[10px] tracking-tight uppercase hover:text-[#38debb] transition-opacity" href="#">Support</a>
+    </div>
+</footer>
+</body></html>
